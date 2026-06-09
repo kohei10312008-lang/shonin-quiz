@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="昇任試験対策">
+<title>🎯 昇任試験 完全攻略ツール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#fdf8f0;--bg2:#f5ede0;--bg3:#ecddd0;--bg4:#d9d1c4;
+  --surface:#ffffff;--border:rgba(80,50,20,.12);--border2:rgba(80,50,20,.22);
+  --accent:#c0392b;--accent2:#e74c3c;--accent-rgb:192,57,43;
+  --correct:#1e7e34;--wrong:#c0392b;--mustard:#d4830a;
+  --text:#1a1208;--text2:#3d2b10;--text3:#7a5c38;--text4:#a8845a;
+  --radius:12px;
+  --shadow-sm:0 1px 4px rgba(80,50,20,.10);
+  --shadow:0 3px 10px rgba(80,50,20,.12);
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6;}
+#app{max-width:720px;margin:0 auto;padding:16px 16px 80px;}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 0 16px;border-bottom:2px solid var(--bg3);}
+.hdr-brand{font-size:17px;font-weight:900;letter-spacing:.05em;color:var(--accent);}
+.hdr-sub{font-size:12px;color:var(--text3);margin-top:2px;font-weight:500;}
+.nav-row{display:flex;gap:7px;}
+.nav-btn{background:var(--surface);border:1.5px solid var(--border2);color:var(--text2);padding:8px 14px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:13px;font-family:inherit;font-weight:600;box-shadow:var(--shadow-sm);transition:all .15s;}
+.nav-btn:hover{background:var(--bg2);border-color:var(--accent);color:var(--accent);}
+.nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px rgba(var(--accent-rgb),.3);}
+
+/* DIV TABS */
+.div-tabs{display:flex;border-radius:12px 12px 0 0;overflow:hidden;border:1.5px solid var(--border2);border-bottom:none;margin-top:20px;}
+.div-tab{flex:1;padding:13px 8px;text-align:center;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;background:var(--bg2);color:var(--text3);display:flex;align-items:center;justify-content:center;gap:7px;}
+.div-tab+.div-tab{border-left:1.5px solid var(--border2);}
+.div-tab.active{background:var(--surface);color:var(--accent);font-weight:900;}
+.div-tab-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:0;transition:.2s;}
+.div-tab.active .div-tab-dot{opacity:1;}
+.content-box{background:var(--surface);border:1.5px solid var(--border2);border-top:none;border-radius:0 0 14px 14px;padding:22px;margin-bottom:28px;box-shadow:var(--shadow);}
+
+/* CARDS */
+.mat-card{background:var(--surface);border:1.5px solid var(--border2);border-radius:11px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:all .15s;box-shadow:var(--shadow-sm);}
+.mat-card:hover{border-color:var(--accent);box-shadow:0 3px 12px rgba(var(--accent-rgb),.15);}
+.mat-icon{font-size:24px;flex-shrink:0;}
+.mat-info{flex:1;min-width:0;}
+.mat-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mat-meta{font-size:12px;color:var(--text3);margin-top:3px;font-weight:500;}
+.mat-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed rgba(var(--accent-rgb),.35);border-radius:var(--radius);padding:30px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);position:relative;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:rgba(var(--accent-rgb),.05);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.upload-label{font-size:14px;color:var(--text2);font-weight:500;}
+.upload-label strong{color:var(--text);}
+.add-area{border:2px dashed rgba(var(--accent-rgb),.3);border-radius:11px;padding:20px;margin-top:8px;}
+.add-area.open{border-color:var(--accent);background:rgba(var(--accent-rgb),.03);}
+.file-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+.file-chip{background:var(--bg2);border:1.5px solid var(--border2);border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:9px;}
+.file-chip-name{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2);font-weight:500;}
+.file-chip-size{font-size:12px;color:var(--text3);flex-shrink:0;}
+
+/* FORM */
+.form-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.form-group{flex:1;min-width:130px;}
+.form-label{font-size:13px;color:var(--text2);margin-bottom:6px;display:block;font-weight:600;}
+.form-input{width:100%;background:var(--surface);border:1.5px solid var(--border2);color:var(--text);padding:10px 13px;border-radius:9px;font-size:16px;font-family:inherit;outline:none;transition:border .15s;box-shadow:var(--shadow-sm);}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12);}
+
+/* BUTTONS */
+.btn{padding:10px 22px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:7px;font-family:inherit;letter-spacing:.02em;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(var(--accent-rgb),.3);}
+.btn-primary:hover:not(:disabled){background:var(--accent2);transform:translateY(-1px);}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-ghost{background:var(--surface);color:var(--text2);border:1.5px solid var(--border2);box-shadow:var(--shadow-sm);}
+.btn-ghost:hover{background:var(--bg2);border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:7px 14px;font-size:13px;border-radius:8px;min-height:40px;}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--text3);display:inline-flex;align-items:center;justify-content:center;padding:6px;border-radius:7px;transition:all .15s;font-size:16px;}
+.icon-btn:hover{background:var(--bg2);color:var(--text);}
+.icon-btn.danger:hover{color:var(--wrong);background:rgba(192,57,43,.08);}
+.row-end{display:flex;justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap;}
+.row-end .btn{flex:0 1 auto;}
+
+/* STATUS */
+.status{background:rgba(var(--accent-rgb),.06);border-left:4px solid var(--accent);border-radius:0 9px 9px 0;padding:11px 15px;margin-top:13px;font-size:13px;color:var(--text2);font-weight:500;}
+.status.error{border-color:var(--wrong);background:rgba(192,57,43,.06);color:#8b1a1a;}
+.status.ok{border-color:var(--correct);background:rgba(30,126,52,.06);color:#155724;}
+
+/* START PANEL */
+.start-panel{background:var(--bg2);border:1.5px solid var(--border2);border-radius:11px;padding:18px;margin-top:10px;box-shadow:var(--shadow-sm);}
+.start-panel-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:13px;}
+.trend-box{background:#fffbf0;border:1.5px solid #f0d080;border-radius:9px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#3d2b10;line-height:1.75;}
+.trend-title{font-weight:700;color:#8a6000;margin-bottom:5px;font-size:12px;}
+
+/* MULTI SELECT BAR */
+.multi-bar{background:rgba(var(--accent-rgb),.07);border:1.5px solid rgba(var(--accent-rgb),.3);border-radius:10px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+
+/* CHECKBOX */
+.cb{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s;background:var(--surface);}
+.cb.checked{background:var(--accent);border-color:var(--accent);}
+.cb.checked::after{content:'✓';color:#fff;font-size:12px;font-weight:700;}
+
+/* PRIORITY BADGE */
+.pri-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;border:1px solid;}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surface);border:1.5px solid var(--border2);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+.quiz-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:10px;}
+.quiz-prog{font-size:13px;color:var(--text2);font-weight:600;}
+.quiz-prog strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:16px;}
+.progress-bar{width:100%;height:6px;background:var(--bg3);border-radius:3px;margin-top:9px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .3s ease;}
+.quiz-badge{font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;background:rgba(var(--accent-rgb),.1);color:var(--accent);border:1.5px solid rgba(var(--accent-rgb),.25);white-space:nowrap;}
+.q-type-badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;}
+.q-type-c{background:#e8f5e9;color:#1e7e34;border:1.5px solid #a5d6a7;}
+.q-type-w{background:#fdecea;color:#c0392b;border:1.5px solid #ef9a9a;}
+.diff-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid;}
+.q-cat{font-size:12px;color:var(--text4);margin:9px 0 15px;font-weight:500;}
+.q-text{font-size:17px;line-height:1.85;margin-bottom:22px;font-weight:700;}
+.choices{display:flex;flex-direction:column;gap:10px;}
+.choice{background:var(--bg);border:1.5px solid var(--border2);border-radius:11px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s;text-align:left;color:var(--text2);font-family:inherit;font-size:14px;line-height:1.65;width:100%;font-weight:500;box-shadow:var(--shadow-sm);}
+.choice:hover:not(:disabled){border-color:var(--accent);background:rgba(var(--accent-rgb),.04);color:var(--text);}
+.choice:disabled{cursor:default;}
+.choice.correct{border-color:#1e7e34;background:#e8f5e9;color:#155724;}
+.choice.wrong{border-color:#c0392b;background:#fdecea;color:#7b1515;}
+.choice-lbl{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace;color:var(--text2);background:var(--surface);}
+.choice.correct .choice-lbl{background:#1e7e34;border-color:#1e7e34;color:#fff;}
+.choice.wrong .choice-lbl{background:#c0392b;border-color:#c0392b;color:#fff;}
+.explanation{background:#fffbf0;border:1.5px solid #f0d080;border-radius:11px;padding:15px 17px;margin-top:16px;font-size:14px;color:var(--text2);line-height:1.8;}
+.explanation strong{color:#8a6000;display:block;margin-bottom:6px;font-size:13px;font-weight:700;}
+.quiz-actions{display:flex;justify-content:flex-end;margin-top:20px;}
+
+/* RESULT */
+.result-card{background:var(--surface);border:1.5px solid var(--border2);border-radius:var(--radius);padding:30px;text-align:center;margin-bottom:22px;box-shadow:var(--shadow);}
+.score-ring{width:120px;height:120px;margin:0 auto 20px;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.score-num{font-size:30px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--accent);}
+.score-den{font-size:13px;color:var(--text3);font-weight:600;}
+.result-grade{font-size:20px;font-weight:900;margin-bottom:6px;}
+.result-sub{font-size:13px;color:var(--text3);font-weight:500;}
+.miss-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.miss-item{background:var(--surface);border:1.5px solid var(--border2);border-radius:11px;padding:16px;box-shadow:var(--shadow-sm);}
+.miss-q{font-size:14px;font-weight:600;margin-bottom:7px;line-height:1.65;}
+.miss-ans{font-size:13px;color:var(--correct);font-weight:600;}
+
+/* HISTORY */
+.section-title{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:13px;padding-bottom:9px;border-bottom:2px solid var(--bg3);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1.5px solid var(--border2);border-radius:11px;padding:16px;text-align:center;box-shadow:var(--shadow-sm);}
+.stat-val{font-size:24px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--accent);}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:4px;font-weight:600;}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.cat-name{font-size:13px;min-width:110px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2);font-weight:600;}
+.cat-bar-bg{flex:1;height:9px;background:var(--bg3);border-radius:5px;overflow:hidden;}
+.cat-bar{height:100%;background:var(--accent);border-radius:5px;transition:width .5s ease;}
+.cat-pct{font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--text2);min-width:38px;text-align:right;font-weight:600;}
+.sess-row{background:var(--surface);border:1.5px solid var(--border2);border-radius:10px;padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm);}
+.sess-date{font-size:12px;color:var(--text3);min-width:60px;font-weight:600;}
+.sess-cat{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2);font-weight:600;}
+.sess-score{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--accent);flex-shrink:0;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--bg3);border-radius:11px;padding:4px;margin-bottom:20px;}
+.tab{flex:1;padding:9px;text-align:center;border-radius:8px;font-size:13px;cursor:pointer;color:var(--text3);border:none;background:none;font-family:inherit;font-weight:600;transition:all .15s;}
+.tab.active{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:var(--shadow-sm);}
+.empty{text-align:center;padding:40px 0;color:var(--text3);font-size:14px;line-height:2.1;font-weight:500;}
+
+/* HELP */
+.help-header{background:var(--accent);border-radius:11px;padding:18px 20px;margin-bottom:18px;color:#fff;box-shadow:0 3px 12px rgba(var(--accent-rgb),.3);}
+.info-card{background:var(--surface);border:1.5px solid var(--border2);border-radius:11px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);}
+
+/* DATA PANEL */
+.data-panel{background:var(--surface);border:1.5px solid var(--border2);border-radius:12px;padding:18px;margin:14px 0 0;box-shadow:var(--shadow);}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.data-box{background:var(--bg2);border-radius:10px;padding:14px;border:1px solid var(--border2);}
+
+/* APIKEY SCREEN */
+.apikey-screen{max-width:480px;margin:60px auto;background:var(--surface);border:1.5px solid var(--border2);border-radius:14px;padding:32px;box-shadow:var(--shadow);}
+.apikey-title{font-size:20px;font-weight:900;color:var(--accent);margin-bottom:8px;}
+.apikey-sub{font-size:13px;color:var(--text3);margin-bottom:24px;line-height:1.8;}
+.apikey-input{width:100%;background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:12px 14px;border-radius:9px;font-size:15px;font-family:'JetBrains Mono',monospace;outline:none;transition:border .15s;margin-bottom:12px;}
+.apikey-input:focus{border-color:var(--accent);}
+.apikey-note{font-size:11px;color:var(--text3);line-height:1.8;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;}
+@media(max-width:768px){
+  #app{padding:10px 10px 76px;}
+  .hdr-sub{display:none;}
+  .nav-row{display:none;}
+  .div-tab{font-size:12px;padding:10px 4px;gap:4px;}
+  .content-box{padding:14px 12px;}
+  .q-text{font-size:15px;}
+  .choice{font-size:14px;padding:13px 13px;}
+  .btn{min-height:44px;}
+  .btn-sm{min-height:40px;}
+  .form-input{font-size:16px;}
+  .bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:var(--surface);border-top:1.5px solid var(--border2);
+    padding:8px 0 env(safe-area-inset-bottom,8px);z-index:100;
+    box-shadow:0 -2px 12px rgba(80,50,20,.10);
+  }
+  .bnav-btn{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:4px 0;background:none;border:none;cursor:pointer;
+    color:var(--text3);font-family:inherit;font-size:10px;font-weight:600;transition:color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .bnav-btn.active{color:var(--accent);}
+  .bnav-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:1px;opacity:0;transition:.15s;}
+  .bnav-btn.active .bnav-dot{opacity:1;}
+}
+@media(max-width:480px){
+  .div-tabs{margin-top:14px;}
+  .stat-grid{gap:7px;}
+  .stat-val{font-size:18px;}
+  .row-end .btn{flex:1;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════════════════════════════════════════════
+//  定数・設定
+// ═══════════════════════════════════════════════════════
+const DIVISIONS = {
+  soumu:{ id:"soumu", label:"総務実務", emoji:"📋", accent:"#c0392b", accent2:"#e74c3c", accentRgb:"192,57,43", libKey:"shonin_library_soumu", sessKey:"shonin_sessions_soumu" },
+  keibo:{ id:"keibo", label:"警防実務", emoji:"🚒", accent:"#1a6b8a", accent2:"#2286aa", accentRgb:"26,107,138", libKey:"shonin_library_keibo",  sessKey:"shonin_sessions_keibo"  },
+};
+const APIKEY_STORAGE = "shonin_apikey";
+
+// ═══════════════════════════════════════════════════════
+//  Storage
+// ═══════════════════════════════════════════════════════
+function lsGet(key){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):null; }catch{ return null; } }
+function lsSet(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){ console.error(e); } }
+
+// ═══════════════════════════════════════════════════════
+//  PDF テキスト抽出
+// ═══════════════════════════════════════════════════════
+function loadPdfJs(){
+  return new Promise((res,rej)=>{
+    if(window.pdfjsLib){ res(window.pdfjsLib); return; }
+    const s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload=()=>{ window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; res(window.pdfjsLib); };
+    s.onerror=rej; document.head.appendChild(s);
+  });
+}
+async function extractTextFromPDF(file){
+  const lib=await loadPdfJs();
+  const ab=await file.arrayBuffer();
+  const pdf=await lib.getDocument({data:ab}).promise;
+  let text="";
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i);
+    const content=await page.getTextContent();
+    text+=content.items.map(it=>it.str).join(" ")+"\n";
+  }
+  return text;
+}
+
+// ═══════════════════════════════════════════════════════
+//  出題傾向データ
+// ═══════════════════════════════════════════════════════
+const TREND_THEMES=[
+  {keywords:["予算","財政","会計","人件費","随意契約"],freq:"6年連続出題",priority:"S",lowScoreTopics:["人件費（R7正答率24.6%）","随意契約（R7正答率42.1%）"],focus:"予算科目の区分・随意契約の要件・会計用語の定義を細部まで問う。条文の細部まで読み込む必要あり。"},
+  {keywords:["地方自治法","議会","住民","監査","選挙","規則","条例"],freq:"6年連続・毎年2〜3問",priority:"S",lowScoreTopics:["住民監査請求（R7正答率40.4%）"],focus:"議会の権限・住民監査請求の手続き・規則制定権の範囲など手続き・要件を問う問題が多い。"},
+  {keywords:["地方公務員法","懲戒","分限","服務","欠格","秘密","定年","人事評価"],freq:"6年連続・毎年3〜4問",priority:"S",lowScoreTopics:["勤務条件に関する条例（R7正答率38.6%）"],highScoreTopics:["定年退職（R7正答率89.5%）","懲戒処分と分限処分（R7正答率86%）"],focus:"懲戒・分限の違い・服務義務の種類・秘密保持の範囲など。高正答率項目は確実に得点すること。"},
+  {keywords:["行政法","行政行為","行政手続","即時強制","損失補償","不服申立"],freq:"6年連続・毎年3〜4問",priority:"S",highScoreTopics:["行政上の即時強制（R7正答率89.5%）"],focus:"行政行為の種類・取消と撤回の違い・行政手続法の適用範囲・即時強制の要件など。"},
+  {keywords:["処務規程","服務規程","文書取扱","ハラスメント","情報公開","内規"],freq:"6年連続出題",priority:"S",highScoreTopics:["消防処務規程（R7正答率94.7%）","西宮市情報公開条例（R7正答率91.2%）"],focus:"西宮市固有の内規・規程の細部（条文番号・様式番号・手続きの順序・期日）を問う問題が多い。条文を原文から確認必須。"},
+  {keywords:["消防組織法","消防庁","消防力","整備指針"],freq:"6年連続出題",priority:"B",focus:"消防の任務の定義・消防庁の所掌事務・消防力の整備指針の数値基準など。"},
+  {keywords:["消防法","危険物","指定数量","防火管理","防炎","防火対象物","定期点検"],freq:"6年連続出題",priority:"A",lowScoreTopics:["危険物の指定数量（R7正答率38.6%）","防火対象物定期点検（R7正答率26.3%）"],highScoreTopics:["防火管理者の学識経験（R7正答率78.9%）"],focus:"危険物の指定数量・倍数計算・防火対象物の用途区分・定期点検の対象など数値や区分を細かく問う。"},
+  {keywords:["通信規程","通信","気象","地象","消防通信"],freq:"6年連続出題",priority:"A",focus:"消防通信規程・通信運用要綱の手続き・用語の定義・通報の種別など。低正答率問題が多い分野。"},
+  {keywords:["警防","火災","活動","警防規程","火災調査","調査規程"],freq:"R4以降4年連続",priority:"A",focus:"警防規程の指揮体制・火災調査の手続き・関係機関との連携など。条文の手続き順序や担当者を問う問題が多い。"},
+  {keywords:["救助","救助活動","潜水","国際消防救助隊"],freq:"4年連続出題",priority:"B",focus:"救助活動規程の手続き・潜水活動基準の数値・国際消防救助隊の派遣要件など。"},
+  {keywords:["救急","救命","救急救命士","医療","AED"],freq:"6年連続・毎年5〜7問",priority:"C",focus:"救急活動基準・救急救命士法・処置の範囲など。範囲が広く予測困難。"},
+  {keywords:["機械器具","ポンプ","消防車","取扱規程"],freq:"5年連続出題",priority:"A",lowScoreTopics:["ポンプ運用上の注意事項（R7正答率8.8%・最難関）"],highScoreTopics:["消防機械器具取扱規程（R7正答率96.5%・最高得点源）"],focus:"消防機械器具取扱規程の基本事項は必ず得点すること。ポンプ運用の技術的注意事項は最難関（正答率8.8%）。"},
+  {keywords:["安全運転","交通","運転管理"],freq:"R7出題",priority:"C",lowScoreTopics:["消防局安全運転管理規程（R7正答率17.5%）"],focus:"条文の細部・手続きを問う問題が多い。正答率17.5%と難関。原文確認必須。"},
+];
+const COMMON_PATTERNS=[
+  "条文番号・項・号を問う問題（「第○条第○項」の正確な引用）",
+  "様式番号・書類の名称・提出先・提出期限を問う問題",
+  "手続きの順序・フローを問う問題（AとBどちらが先か）",
+  "数値基準（日数・人数・面積・量）の正確な数字を問う問題",
+  "複数の似た概念の違いを問う問題（例：懲戒vs分限、取消vs撤回）",
+];
+function getTrendInfo(name){
+  const n=name.toLowerCase();
+  return TREND_THEMES.find(t=>t.keywords.some(k=>n.includes(k.toLowerCase())||k.toLowerCase().includes(n.slice(0,4))))||null;
+}
+
+// ═══════════════════════════════════════════════════════
+//  Claude API 問題生成
+// ═══════════════════════════════════════════════════════
+async function generateQuestions(apiKey, pdfText, count, category, divLabel){
+  const trimmed=pdfText.slice(0,12000);
+  const trend=getTrendInfo(category);
+  const trendSec=trend?`
+【この資料の出題傾向（R2〜R7実績）】
+- 出題頻度: ${trend.freq} / 重要度: 優先度${trend.priority}
+- 出題のポイント: ${trend.focus}
+${trend.lowScoreTopics?"- 低正答率論点（要重点強化）: "+trend.lowScoreTopics.join("、"):""}
+${trend.highScoreTopics?"- 高正答率論点（確実に得点すべき）: "+trend.highScoreTopics.join("、"):""}
+【反映指示】低正答率論点がある場合は全体の40〜50%出題すること。過去の出題パターンに沿って条文番号・数値・手続き順序を問う問題を優先すること。`:"";
+  const prompt=`あなたは消防吏員の昇任試験（司令補職・${divLabel}）の問題作成専門家です。
+西宮市消防局のR2〜R7の6ヶ年の出題傾向分析に基づいて、以下の資料から4択問題を${count}問作成してください。
+カテゴリ名: ${category}
+${trendSec}
+【過去の出題パターン】${COMMON_PATTERNS.map((p,i)=>`${i+1}. ${p}`).join(" / ")}
+【問題作成ルール】
+- 問題タイプはcorrect_one（正しいものを選べ）とwrong_one（誤っているものを選べ）をランダムに混在
+- 選択肢は4つ（ア〜エ）、紛らわしい選択肢を含めて実際の試験レベルに合わせる
+- 解説は正解の根拠を50〜100字で書く
+必ず以下のJSON配列のみを返してください（前後のテキスト・マークダウン記号不要）:
+[{"id":"q1","type":"correct_one","question":"問題文","choices":["ア. ...","イ. ...","ウ. ...","エ. ..."],"answer":0,"explanation":"解説文","category":"${category}","difficulty":"基本"}]
+difficultyは"基本"/"標準"/"難問"。answerは0〜3の整数。
+資料テキスト:
+${trimmed}`;
+
+  const callApi=async(msgs)=>{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:4000,messages:msgs}),
+    });
+    if(!r.ok) throw new Error(`APIエラー: ${r.status}`);
+    const d=await r.json();
+    if(d.error) throw new Error(d.error.message||"APIエラー");
+    return d.content?.find(b=>b.type==="text")?.text||"";
+  };
+  const extractJson=(raw)=>{
+    let s=raw.replace(/```json\s*/gi,"").replace(/```\s*/g,"").trim();
+    const st=s.indexOf("["),en=s.lastIndexOf("]");
+    if(st===-1||en===-1) return null;
+    return s.slice(st,en+1);
+  };
+  let lastErr="";
+  for(let attempt=1;attempt<=3;attempt++){
+    try{
+      const msgs=[{role:"user",content:prompt}];
+      if(attempt>1){ msgs.push({role:"assistant",content:lastErr}); msgs.push({role:"user",content:"JSON配列のみを返してください。[ で始まり ] で終わるJSON配列だけを出力してください。"}); }
+      const raw=await callApi(msgs);
+      const jsonStr=extractJson(raw);
+      if(!jsonStr){ lastErr=raw.slice(0,200); if(attempt<3) continue; throw new Error("JSONが見つかりませんでした。"); }
+      const parsed=JSON.parse(jsonStr);
+      if(!Array.isArray(parsed)||!parsed.length) throw new Error("問題を生成できませんでした。");
+      return parsed.map((q,i)=>({...q,id:`q_${Date.now()}_${i}`}));
+    }catch(e){ lastErr=e.message||String(e); if(attempt===3) throw new Error(`生成失敗（${attempt}回試行）: ${lastErr}`); }
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ユーティリティ
+// ═══════════════════════════════════════════════════════
+const fmtDate=ts=>new Date(ts).toLocaleDateString("ja-JP",{month:"numeric",day:"numeric",weekday:"short"});
+const fmtSize=b=>b<1024?b+"B":b<1024*1024?(b/1024).toFixed(0)+"KB":(b/1024/1024).toFixed(1)+"MB";
+const shuffle=arr=>{ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]; } return a; };
+const PRIORITY_WEIGHT={S:4,A:2,B:1,C:0.5};
+const getPriWeight=mat=>{ const t=getTrendInfo(mat.name); return t?(PRIORITY_WEIGHT[t.priority]||1):1; };
+
+function calcAlloc(targets,total){
+  const weights=targets.map(m=>getPriWeight(m));
+  const tw=weights.reduce((s,w)=>s+w,0);
+  let allocs=weights.map(w=>Math.floor((w/tw)*total));
+  let rem=total-allocs.reduce((s,v)=>s+v,0);
+  const order=[...weights.keys()].sort((a,b)=>weights[b]-weights[a]);
+  for(let i=0;i<rem;i++) allocs[order[i%order.length]]++;
+  return allocs;
+}
+
+// エクスポート
+function exportData(){
+  const lib={soumu:lsGet("shonin_library_soumu")||[],keibo:lsGet("shonin_library_keibo")||[]};
+  const sess={soumu:lsGet("shonin_sessions_soumu")||[],keibo:lsGet("shonin_sessions_keibo")||[]};
+  const data={version:1,exportedAt:new Date().toISOString(),library:lib,sessions:sess};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download=`shonin_backup_${new Date().toLocaleDateString("ja-JP").replace(/\//g,"-")}.json`; a.click();
+  URL.revokeObjectURL(url);
+}
+function importData(file,onOk,onErr){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.library||!data.sessions) throw new Error("ファイル形式が正しくありません");
+      if(data.library.soumu) lsSet("shonin_library_soumu",data.library.soumu);
+      if(data.library.keibo) lsSet("shonin_library_keibo",data.library.keibo);
+      if(data.sessions.soumu) lsSet("shonin_sessions_soumu",data.sessions.soumu);
+      if(data.sessions.keibo) lsSet("shonin_sessions_keibo",data.sessions.keibo);
+      onOk(data);
+    }catch(err){ onErr(err.message); }
+  };
+  reader.readAsText(file);
+}
+
+// ═══════════════════════════════════════════════════════
+//  アプリ状態
+// ═══════════════════════════════════════════════════════
+const state={
+  apiKey: lsGet(APIKEY_STORAGE)||"",
+  screen:"home",       // apikey|home|quiz|result|history|help
+  activeDivId:"soumu",
+  libraryMap:{ soumu:lsGet("shonin_library_soumu")||[], keibo:lsGet("shonin_library_keibo")||[] },
+  sessionsMap:{ soumu:lsGet("shonin_sessions_soumu")||[], keibo:lsGet("shonin_sessions_keibo")||[] },
+  currentQuestions:[], currentCategory:"",
+  currentResults:[],
+  checkedIds:[], showMulti:false, multiCount:15,
+  showAdd:false, showDataPanel:false,
+  generating:false, genStatus:null,
+  startingId:null, singleCount:10,
+  histTab:"category", helpTab:"overview",
+  uploadFiles:[],
+  importStatus:null,
+};
+
+// ═══════════════════════════════════════════════════════
+//  レンダリング
+// ═══════════════════════════════════════════════════════
+function render(){
+  const div=DIVISIONS[state.activeDivId];
+  document.documentElement.style.setProperty("--accent",div.accent);
+  document.documentElement.style.setProperty("--accent2",div.accent2);
+  document.documentElement.style.setProperty("--accent-rgb",div.accentRgb);
+
+  const root=document.getElementById("app");
+  if(!state.apiKey){ root.innerHTML=renderApiKeyScreen(); bindApiKey(); return; }
+  root.innerHTML=`
+    ${renderHeader(div)}
+    ${state.showDataPanel?renderDataPanel():""}
+    ${state.screen!=="quiz"&&state.screen!=="result"?renderDivTabs():""}
+    <div class="${state.screen==="quiz"||state.screen==="result"?"":"content-box"}">
+      ${state.screen==="home"?renderHome(div):""}
+      ${state.screen==="quiz"?renderQuiz(div):""}
+      ${state.screen==="result"?renderResult(div):""}
+      ${state.screen==="history"?renderHistory(div):""}
+      ${state.screen==="help"?renderHelp():""}
+    </div>
+    ${renderBottomNav()}
+  `;
+  bindEvents(div);
+}
+
+// ─── APIキー画面 ───────────────────────────────────────
+function renderApiKeyScreen(){
+  return `<div class="apikey-screen">
+    <div class="apikey-title">🎯 昇任試験 完全攻略ツール</div>
+    <div class="apikey-sub">ご利用にはAnthropicのAPIキーが必要です。<br>APIキーは <strong>sk-ant-</strong> から始まる文字列です。</div>
+    <input class="apikey-input" id="apikeyInput" type="password" placeholder="sk-ant-api..." value="${state.apiKey}">
+    <button class="btn btn-primary" id="apikeyBtn" style="width:100%;justify-content:center;">利用開始 →</button>
+    <div class="apikey-note">
+      ⚠️ APIキーはこのブラウザのlocalStorageにのみ保存されます。他人と共有しないでください。<br>
+      📌 APIキーの取得: <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent)">console.anthropic.com</a><br>
+      💰 問題生成のたびにAPIの利用料金（数円程度）が発生します。
+    </div>
+  </div>`;
+}
+function bindApiKey(){
+  document.getElementById("apikeyBtn").onclick=()=>{
+    const key=document.getElementById("apikeyInput").value.trim();
+    if(!key||!key.startsWith("sk-")){ alert("正しいAPIキーを入力してください"); return; }
+    state.apiKey=key; lsSet(APIKEY_STORAGE,key); render();
+  };
+  document.getElementById("apikeyInput").onkeydown=e=>{ if(e.key==="Enter") document.getElementById("apikeyBtn").click(); };
+}
+
+// ─── ヘッダー ──────────────────────────────────────────
+function renderHeader(div){
+  const isActive=s=>s===state.screen?"active":"";
+  return `<div class="hdr">
+    <div>
+      <div class="hdr-brand">🎯 昇任試験 完全攻略ツール</div>
+      <div class="hdr-sub">総務・警防実務 問題演習システム</div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn ${state.screen==="home"||state.screen==="quiz"||state.screen==="result"?"active":""}" data-nav="home">🏠 ホーム</button>
+      <button class="nav-btn ${isActive("history")}" data-nav="history">📊 履歴</button>
+      <button class="nav-btn ${state.showDataPanel?"active":""}" id="dataPanelBtn">📦 データ</button>
+      <button class="nav-btn ${isActive("help")}" data-nav="help">❓ ヘルプ</button>
+      <button class="nav-btn" id="logoutBtn" title="APIキー変更">🔑</button>
+    </div>
+  </div>`;
+}
+
+// ─── データパネル ──────────────────────────────────────
+function renderDataPanel(){
+  return `<div class="data-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <span style="font-size:14px;font-weight:700;">📦 データ管理（エクスポート / インポート）</span>
+      <button class="icon-btn" id="closeDataPanel">✕</button>
+    </div>
+    <div class="data-grid">
+      <div class="data-box">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">📤 エクスポート</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:10px;line-height:1.7;">登録資料・履歴をJSONファイルとして保存します。スマホ・タブレットへの移行に使用してください。</div>
+        <button class="btn btn-primary btn-sm" id="exportBtn" style="width:100%;justify-content:center;">⬇ 保存する</button>
+      </div>
+      <div class="data-box">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">📥 インポート</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:10px;line-height:1.7;">保存したJSONファイルを読み込みます。既存のデータは上書きされます。</div>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        <button class="btn btn-ghost btn-sm" id="importBtn" style="width:100%;justify-content:center;">⬆ 読み込む</button>
+      </div>
+    </div>
+    ${state.importStatus?`<div class="status ${state.importStatus.type==="ok"?"ok":state.importStatus.type==="error"?"error":""}">${state.importStatus.msg}</div>`:""}
+    <div style="margin-top:12px;font-size:11px;color:var(--text3);line-height:1.8;border-top:1px solid var(--border);padding-top:10px;">
+      💡 <strong>使い方：</strong>PCで「保存する」→ スマホ・タブレットで「読み込む」でデータを同期できます。
+    </div>
+  </div>`;
+}
+
+// ─── 区分タブ ──────────────────────────────────────────
+function renderDivTabs(){
+  return `<div class="div-tabs">
+    ${Object.values(DIVISIONS).map(d=>`
+      <button class="div-tab ${state.activeDivId===d.id?"active":""}" data-divtab="${d.id}" style="${state.activeDivId===d.id?"color:"+d.accent:""}">
+        <span class="div-tab-dot" style="${state.activeDivId===d.id?"background:"+d.accent+";opacity:1":""}"></span>
+        ${d.emoji} ${d.label}
+      </button>`).join("")}
+  </div>`;
+}
+
+// ─── ホーム（資料ライブラリ） ──────────────────────────
+function renderHome(div){
+  const lib=state.libraryMap[state.activeDivId];
+  const sess=state.sessionsMap[state.activeDivId];
+  const checked=state.checkedIds;
+
+  let html="";
+
+  // まとめて出題バー
+  if(checked.length>=1&&!state.showMulti){
+    html+=`<div class="multi-bar">
+      <span style="font-size:13px;color:var(--accent);font-weight:700;">${checked.length}件の資料を選択中</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" id="clearCheckBtn">解除</button>
+        <button class="btn btn-primary btn-sm" id="showMultiBtn">📚 まとめて出題</button>
+      </div>
+    </div>`;
+  }
+
+  // まとめて出題パネル
+  if(state.showMulti){
+    const targets=lib.filter(m=>checked.includes(m.id));
+    const allocs=calcAlloc(targets,state.multiCount);
+    const preview=targets.map((m,i)=>({name:m.name,count:allocs[i],priority:getTrendInfo(m.name)?.priority||null})).filter(x=>x.count>=1).sort((a,b)=>(PRIORITY_WEIGHT[b.priority]||1)-(PRIORITY_WEIGHT[a.priority]||1));
+    const priStyle=p=>p==="S"?"background:#fdecea;color:#c0392b;border-color:#ef9a9a":p==="A"?"background:#e3f2fd;color:#1a6b8a;border-color:#90caf9":p==="B"?"background:#e8f5e9;color:#2e7d32;border-color:#a5d6a7":"background:#f5f0e8;color:#7a5c38;border-color:#d9d1c4";
+    html+=`<div class="start-panel" style="margin-bottom:14px;">
+      <div class="start-panel-title">📚 まとめて出題　<span style="font-size:11px;color:var(--text3);font-weight:400;">${checked.length}資料・優先度重み付き配分</span></div>
+      <div class="form-row" style="margin-top:0;margin-bottom:12px;">
+        <div class="form-group" style="max-width:120px;">
+          <label class="form-label">合計問題数</label>
+          <input class="form-input" type="number" id="multiCountInput" min="1" max="100" value="${state.multiCount}">
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:7px;font-weight:700;letter-spacing:.05em;">出題数プレビュー（重みに比例して自動割り当て）</div>
+      <div style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:12px;">
+        ${preview.map(x=>`<div style="display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:7px;padding:5px 10px;border:1px solid var(--border);">
+          ${x.priority?`<span class="pri-badge" style="${priStyle(x.priority)}">${x.priority}</span>`:""}
+          <span style="font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x.name}</span>
+          <span style="font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);flex-shrink:0;">${x.count}問</span>
+        </div>`).join("")}
+      </div>
+      ${state.genStatus?`<div class="status">${state.genStatus}</div>`:""}
+      <div class="row-end" style="margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" id="cancelMultiBtn">キャンセル</button>
+        <button class="btn btn-primary btn-sm" id="generateMultiBtn" ${state.generating?"disabled":""}>
+          ${state.generating?"⏳ 生成中...":"🎯 問題を生成"}
+        </button>
+      </div>
+    </div>`;
+  }
+
+  // 資料一覧
+  if(!lib.length&&!state.showAdd) html+=`<div class="empty"><div style="font-size:36px;margin-bottom:10px;">📂</div>資料が登録されていません<br>下のボタンからPDFを追加してください</div>`;
+
+  if(lib.length>=2) html+=`<div style="display:flex;justify-content:flex-end;margin-bottom:6px;"><button class="btn btn-ghost btn-sm" id="toggleAllBtn">${checked.length===lib.length?"✅ 全解除":"☑ 全選択"}</button></div>`;
+
+  lib.forEach(mat=>{
+    const t=getTrendInfo(mat.name);
+    const isChecked=checked.includes(mat.id);
+    const priStyle=p=>p==="S"?"background:#fdecea;color:#c0392b;border:1px solid #ef9a9a":p==="A"?"background:#e3f2fd;color:#1a6b8a;border:1px solid #90caf9":p==="B"?"background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7":"background:#f5f0e8;color:#7a5c38;border:1px solid #d9d1c4";
+    html+=`<div>
+      <div class="mat-card" style="${isChecked?"border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.03)":""}">
+        <div class="cb ${isChecked?"checked":""}" data-check="${mat.id}"></div>
+        <span class="mat-icon">📄</span>
+        <div class="mat-info">
+          <div class="mat-name">${mat.name}</div>
+          <div class="mat-meta">${fmtDate(mat.addedAt)} 登録　${fmtSize(mat.size)}</div>
+          ${t?`<div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;${priStyle(t.priority)}">優先度${t.priority}</span>
+            <span style="font-size:11px;color:var(--text3);font-weight:500;">${t.freq}</span>
+          </div>`:""}
+        </div>
+        <div class="mat-actions">
+          <button class="icon-btn danger" data-delete="${mat.id}" title="削除">🗑</button>
+          <button class="btn btn-primary btn-sm" data-start="${mat.id}">${state.startingId===mat.id?"▲ 閉じる":"▶ 出題"}</button>
+        </div>
+      </div>
+      ${state.startingId===mat.id?renderStartPanel(mat):""}
+    </div>`;
+  });
+
+  // 資料追加エリア
+  html+=`<div class="add-area ${state.showAdd?"open":""}" style="margin-top:${lib.length?8:0}px;">`;
+  if(!state.showAdd){
+    html+=`<button class="btn btn-ghost" id="showAddBtn" style="width:100%;justify-content:center;">＋ 資料を追加</button>`;
+  } else {
+    html+=`<div>
+      <div class="upload-zone ${state.uploadFiles.length?"":""}">
+        <input type="file" id="pdfFileInput" accept=".pdf" multiple>
+        <div class="upload-label"><strong>クリックまたはドラッグ</strong>でPDFをアップロード<br><span style="font-size:11px;color:var(--text3);">複数ファイルを一度に選択・ドラッグできます</span></div>
+      </div>
+      ${state.uploadFiles.length?`<div class="file-list">${state.uploadFiles.map((f,i)=>`<div class="file-chip"><span class="file-chip-name">📄 ${f.name.replace(".pdf","")}</span><span class="file-chip-size">${fmtSize(f.size)}</span><button class="icon-btn danger" data-removefile="${i}">✕</button></div>`).join("")}<div style="font-size:11px;color:var(--text3);text-align:right;">${state.uploadFiles.length}件選択中</div></div>`:""}
+      ${state.genStatus?`<div class="status">${state.genStatus}</div>`:""}
+      <div class="row-end">
+        <button class="btn btn-ghost btn-sm" id="cancelAddBtn">キャンセル</button>
+        <button class="btn btn-primary btn-sm" id="addMatsBtn" ${state.generating||!state.uploadFiles.length?"disabled":""}>
+          ${state.generating?`⏳ ${state.genStatus||"処理中..."}`:`📥 ${state.uploadFiles.length>1?state.uploadFiles.length+"件まとめて登録":"登録する"}`}
+        </button>
+      </div>
+    </div>`;
+  }
+  html+=`</div>`;
+
+  // 最近のセッション
+  const recent=[...sess].reverse().slice(0,3);
+  if(recent.length){
+    html+=`<div style="margin-top:24px;"><div class="section-title">最近のセッション</div>`;
+    recent.forEach(s=>{ html+=`<div class="sess-row"><span class="sess-date">${fmtDate(s.timestamp)}</span><span class="sess-cat">${s.category}</span><span class="sess-score">${s.correct}/${s.total}</span></div>`; });
+    html+=`</div>`;
+  }
+  return html;
+}
+
+function renderStartPanel(mat){
+  const t=getTrendInfo(mat.name);
+  return `<div class="start-panel" style="margin-bottom:10px;margin-top:-2px;">
+    <div class="start-panel-title">📋 ${mat.name} から出題</div>
+    ${t?`<div class="trend-box"><div class="trend-title">📊 出題傾向（R2〜R7実績）</div>${t.focus}${t.lowScoreTopics?`<div style="margin-top:5px;color:#c0392b;font-weight:600;">🔴 難関: ${t.lowScoreTopics.join("、")}</div>`:""}${t.highScoreTopics?`<div style="margin-top:3px;color:#1e7e34;font-weight:600;">🟢 得点源: ${t.highScoreTopics.join("、")}</div>`:""}</div>`:""}
+    <div class="form-row" style="margin-top:0;">
+      <div class="form-group" style="max-width:100px;">
+        <label class="form-label">問題数</label>
+        <input class="form-input" type="number" id="singleCountInput" min="1" max="50" value="${state.singleCount}">
+      </div>
+    </div>
+    ${state.genStatus&&state.startingId===mat.id?`<div class="status">${state.genStatus}</div>`:""}
+    <div class="row-end" style="margin-top:10px;">
+      <button class="btn btn-ghost btn-sm" data-start="${mat.id}">キャンセル</button>
+      <button class="btn btn-primary btn-sm" data-generate="${mat.id}" ${state.generating?"disabled":""}>
+        ${state.generating?"⏳ 生成中...":"🎯 問題を生成"}
+      </button>
+    </div>
+  </div>`;
+}
+
+// ─── クイズ ────────────────────────────────────────────
+function renderQuiz(div){
+  const q=state.currentQuestions[state.quizIdx||0];
+  if(!q) return "";
+  const idx=state.quizIdx||0;
+  const labels=["ア","イ","ウ","エ"];
+  const answered=state.answered;
+  const selected=state.selectedChoice;
+  const pct=Math.round((idx/state.currentQuestions.length)*100);
+  const diffStyle=q.difficulty==="難問"?"background:#fdecea;color:#c0392b;border-color:#ef9a9a":q.difficulty==="標準"?"background:#fff8e1;color:#8a6000;border-color:#f0d080":"background:#e8f5e9;color:#1e7e34;border-color:#a5d6a7";
+  return `<div class="quiz-wrap">
+    <div class="quiz-hdr">
+      <div class="quiz-prog">問題 <strong>${idx+1}</strong> / ${state.currentQuestions.length}
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+      <span class="quiz-badge">${div.emoji} ${div.label}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+      <span class="q-type-badge ${q.type==="correct_one"?"q-type-c":"q-type-w"}">${q.type==="correct_one"?"✔ 正しいものを1つ選べ":"✖ 誤っているものを1つ選べ"}</span>
+      ${q.difficulty?`<span class="diff-badge" style="${diffStyle}">${q.difficulty==="難問"?"🔴 難問":q.difficulty==="標準"?"🟡 標準":"🟢 基本"}</span>`:""}
+    </div>
+    ${q.category?`<div class="q-cat">📂 ${q.category}</div>`:""}
+    <div class="q-text">${q.question}</div>
+    <div class="choices">
+      ${q.choices.map((c,ci)=>{
+        let cls="choice";
+        if(answered){ if(ci===q.answer) cls+=" correct"; else if(ci===selected) cls+=" wrong"; }
+        const lbl=answered&&ci===q.answer?"✓":answered&&ci===selected&&ci!==q.answer?"✗":labels[ci];
+        return `<button class="${cls}" data-choice="${ci}" ${answered?"disabled":""}><span class="choice-lbl">${lbl}</span>${c}</button>`;
+      }).join("")}
+    </div>
+    ${answered?`<div class="explanation"><strong>📖 解説</strong>${q.explanation}</div>`:""}
+    <div class="quiz-actions">
+      <button class="btn btn-primary" id="nextBtn" ${!answered?"disabled":""}>
+        ${idx+1>=state.currentQuestions.length?"結果を見る →":"次の問題 →"}
+      </button>
+    </div>
+  </div>`;
+}
+
+// ─── 結果 ──────────────────────────────────────────────
+function renderResult(div){
+  const results=state.currentResults;
+  const correct=results.filter(r=>r.correct).length;
+  const total=results.length;
+  const pct=total>0?Math.round((correct/total)*100):0;
+  const grade=pct>=90?"🏆 優秀":pct>=70?"✅ 合格圏":pct>=50?"📚 要復習":"⚠️ 要強化";
+  const r=44,circ=2*Math.PI*r,dash=pct/100*circ;
+  const misses=results.filter(r=>!r.correct);
+  return `<div>
+    <div class="result-card">
+      <div class="score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(80,50,20,.1)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--accent)" stroke-width="10" stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-txt"><span class="score-num">${correct}</span><span class="score-den">/ ${total}</span></div>
+      </div>
+      <div class="result-grade">${grade}</div>
+      <div class="result-sub">正答率 ${pct}%　${div.emoji} ${div.label}　${state.currentCategory}</div>
+    </div>
+    ${misses.length?`<div class="section-title">間違えた問題（${misses.length}問）</div>
+    <div class="miss-list">
+      ${misses.map(r=>`<div class="miss-item"><div class="miss-q">${r.question}</div><div class="miss-ans">✔ ${r.choices[r.answer]}</div></div>`).join("")}
+    </div>`:""}
+    <div style="margin-top:20px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;">
+      ${misses.length?`<button class="btn btn-ghost" id="retryMissBtn">🔁 間違いを再挑戦</button>`:""}
+      <button class="btn btn-primary" id="homeBtn">🏠 ホームへ</button>
+    </div>
+  </div>`;
+}
+
+// ─── 履歴 ──────────────────────────────────────────────
+function renderHistory(div){
+  const sess=state.sessionsMap[state.activeDivId];
+  const tab=state.histTab;
+  const totalQ=sess.reduce((s,x)=>s+x.total,0);
+  const totalC=sess.reduce((s,x)=>s+x.correct,0);
+  const pct=totalQ>0?Math.round((totalC/totalQ)*100):0;
+
+  const catMap={};
+  sess.forEach(s=>{ if(!catMap[s.category]) catMap[s.category]={correct:0,total:0}; catMap[s.category].correct+=s.correct; catMap[s.category].total+=s.total; });
+  const cats=Object.entries(catMap).map(([n,v])=>({name:n,...v,pct:v.total>0?Math.round((v.correct/v.total)*100):0})).sort((a,b)=>b.pct-a.pct);
+
+  const divTabs=`<div class="tabs">${Object.values(DIVISIONS).map(d=>`<button class="tab ${state.activeDivId===d.id?"active":""}" data-divtab="${d.id}" style="${state.activeDivId===d.id?"color:"+d.accent:""}">${d.emoji} ${d.label}</button>`).join("")}</div>`;
+
+  if(!sess.length) return divTabs+`<div class="empty"><div style="font-size:36px;margin-bottom:10px;">📊</div>まだセッション履歴がありません</div>`;
+
+  return divTabs+`
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val">${sess.length}</div><div class="stat-lbl">セッション</div></div>
+      <div class="stat-card"><div class="stat-val">${totalQ}</div><div class="stat-lbl">総問題数</div></div>
+      <div class="stat-card"><div class="stat-val">${pct}%</div><div class="stat-lbl">総正答率</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab ${tab==="category"?"active":""}" data-histtab="category">カテゴリ別</button>
+      <button class="tab ${tab==="history"?"active":""}" data-histtab="history">日付別履歴</button>
+    </div>
+    ${tab==="category"?`<div class="section-title">カテゴリ別正答率</div>${cats.map(c=>`<div class="cat-row"><span class="cat-name" title="${c.name}">${c.name}</span><div class="cat-bar-bg"><div class="cat-bar" style="width:${c.pct}%"></div></div><span class="cat-pct">${c.pct}%</span></div>`).join("")}`:""}
+    ${tab==="history"?`<div class="section-title">セッション履歴</div>${[...sess].reverse().map(s=>`<div class="sess-row"><span class="sess-date">${fmtDate(s.timestamp)}</span><span class="sess-cat">${s.category}</span><span class="sess-score">${s.correct}/${s.total} (${Math.round(s.correct/s.total*100)}%)</span></div>`).join("")}`:""}
+  `;
+}
+
+// ─── ヘルプ ────────────────────────────────────────────
+function renderHelp(){
+  const tab=state.helpTab;
+  const features=[
+    {icon:"📂",title:"資料ライブラリ",desc:"PDFを総務実務・警防実務ごとに登録・管理。一度登録すればどのデバイスでも使えます（エクスポート/インポートで同期）。"},
+    {icon:"🤖",title:"AI問題自動生成",desc:"登録したPDFからAIが4択問題を自動生成。「正しいものを選べ」「誤っているものを選べ」の2タイプが混在します。"},
+    {icon:"📊",title:"出題傾向の反映",desc:"R2〜R7の6ヶ年分析に基づき低正答率・高正答率論点を優先配分。難易度バッジ（🔴難問／🟡標準／🟢基本）も表示。"},
+    {icon:"📚",title:"まとめて出題",desc:"複数資料を選択し優先度（S/A/B/C）の重み付きで問題数を自動配分。57資料から30問などの出題に対応。"},
+    {icon:"🔁",title:"間違い再挑戦",desc:"結果画面から間違えた問題だけを抽出してその場で再挑戦できます。"},
+    {icon:"📦",title:"データ管理",desc:"登録資料・履歴をJSONファイルでエクスポート/インポート。PC→スマホへのデータ移行が可能です。"},
+  ];
+  const steps=[
+    {step:"01",title:"APIキーを設定する",body:"Anthropicのコンソール（console.anthropic.com）でAPIキーを取得し、初回起動時に入力します。「🔑」ボタンから変更できます。"},
+    {step:"02",title:"試験区分を選ぶ",body:"「📋 総務実務」または「🚒 警防実務」タブを選択します。それぞれ独立した資料ライブラリと履歴を持ちます。"},
+    {step:"03",title:"資料を登録する（PCを推奨）",body:"「資料を追加」からPDFをアップロードします。複数ファイルを一度にドラッグ&ドロップして登録できます。テキストレイヤーがあるPDFが必要です（スキャンPDF非対応）。"},
+    {step:"04",title:"スマホにデータを移行する",body:"PCで「📦 データ」→「保存する」でJSONをダウンロード。そのファイルをスマホに送り、スマホのブラウザでこのページを開いて「読み込む」を実行します。"},
+    {step:"05",title:"問題を生成して演習する",body:"資料の「▶ 出題」ボタンを押し、問題数を指定して「問題を生成」します。AIが20〜40秒で問題を作成します。"},
+    {step:"06",title:"結果・履歴を活用する",body:"全問終了後に正答率が表示されます。「履歴」からカテゴリ別正答率・日付別履歴を確認し、弱点を重点演習しましょう。"},
+  ];
+  const tips=[
+    {icon:"🔴",title:"難問から逃げない",body:"正答率8.8%のポンプ運用など低正答率論点が合否を分けます。難問バッジの問題は解説を熟読し、条文原文も確認しましょう。"},
+    {icon:"🟢",title:"得点源を確実に取る",body:"消防機械器具取扱規程（96.5%）・消防処務規程（94.7%）など高正答率項目を落とすと大きな失点になります。"},
+    {icon:"📚",title:"まとめて出題で本番形式に",body:"全資料を全選択して本番問題数でまとめて出題することで、本番に近い形で練習できます。"},
+    {icon:"⚡",title:"優先度Sを徹底する",body:"地方公務員法・地方自治法・行政法・処務規程・財務会計は6年連続出題のS優先度です。まずこれらを集中演習しましょう。"},
+  ];
+  const priGuide=[
+    {p:"S",color:"#c0392b",bg:"#fdecea",border:"#ef9a9a",weight:"重み4倍",desc:"地方公務員法・地方自治法・行政法・財務会計・処務規程"},
+    {p:"A",color:"#1a6b8a",bg:"#e3f2fd",border:"#90caf9",weight:"重み2倍",desc:"消防法・危険物・通信規程・警防規程・機械器具取扱規程"},
+    {p:"B",color:"#2e7d32",bg:"#e8f5e9",border:"#a5d6a7",weight:"重み1倍",desc:"消防組織法・救助規程・ハラスメント・情報公開条例"},
+    {p:"C",color:"#7a5c38",bg:"#f5f0e8",border:"#d9d1c4",weight:"重み0.5倍",desc:"救急・消防年報・委員会規程"},
+  ];
+  return `
+    <div class="help-header"><div style="font-size:16px;font-weight:900;margin-bottom:4px;">🎯 昇任試験 完全攻略ツール</div><div style="font-size:13px;opacity:.9;">本システムの機能概要・使い方・活用のコツをご確認ください</div></div>
+    <div class="tabs">
+      <button class="tab ${tab==="overview"?"active":""}" data-helptab="overview">📋 機能概要</button>
+      <button class="tab ${tab==="usage"?"active":""}" data-helptab="usage">🚀 使い方</button>
+      <button class="tab ${tab==="tips"?"active":""}" data-helptab="tips">💡 活用のコツ</button>
+    </div>
+    ${tab==="overview"?`
+      <div class="section-title">主な機能</div>
+      ${features.map(f=>`<div class="info-card" style="display:flex;gap:13px;align-items:flex-start;"><span style="font-size:26px;flex-shrink:0;">${f.icon}</span><div><div style="font-size:14px;font-weight:700;margin-bottom:4px;">${f.title}</div><div style="font-size:13px;color:var(--text2);line-height:1.8;">${f.desc}</div></div></div>`).join("")}
+      <div class="section-title" style="margin-top:8px;">出題傾向 優先度ガイド</div>
+      <div class="info-card">${priGuide.map(r=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);"><span style="width:28px;height:28px;border-radius:6px;background:${r.bg};border:1.5px solid ${r.border};color:${r.color};font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${r.p}</span><span style="font-size:12px;font-weight:700;color:${r.color};min-width:64px;flex-shrink:0;">${r.weight}</span><span style="font-size:12px;color:var(--text2);">${r.desc}</span></div>`).join("")}</div>
+    `:""}
+    ${tab==="usage"?`
+      <div class="section-title">基本的な使い方（6ステップ）</div>
+      ${steps.map(s=>`<div style="display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;"><div style="width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;font-family:'JetBrains Mono',monospace;box-shadow:0 2px 8px rgba(var(--accent-rgb),.3);">${s.step}</div><div class="info-card"><div style="font-size:14px;font-weight:700;margin-bottom:5px;">${s.title}</div><div style="font-size:13px;color:var(--text2);line-height:1.8;">${s.body}</div></div></div>`).join("")}
+    `:""}
+    ${tab==="tips"?`
+      <div class="section-title">効果的な学習のコツ</div>
+      ${tips.map(t=>`<div class="info-card"><div style="font-size:14px;font-weight:700;margin-bottom:5px;">${t.icon} ${t.title}</div><div style="font-size:13px;color:var(--text2);line-height:1.8;">${t.body}</div></div>`).join("")}
+    `:""}
+  `;
+}
+
+// ─── ボトムナビ ────────────────────────────────────────
+function renderBottomNav(){
+  const isHome=state.screen==="home"||state.screen==="quiz"||state.screen==="result";
+  return `<nav class="bottom-nav">
+    <button class="bnav-btn ${isHome?"active":""}" data-nav="home">🏠<span>ホーム</span><span class="bnav-dot"></span></button>
+    <button class="bnav-btn ${state.screen==="history"?"active":""}" data-nav="history">📊<span>履歴</span><span class="bnav-dot"></span></button>
+    <button class="bnav-btn ${state.showDataPanel?"active":""}" id="bnavDataBtn">📦<span>データ</span><span class="bnav-dot"></span></button>
+    <button class="bnav-btn ${state.screen==="help"?"active":""}" data-nav="help">❓<span>ヘルプ</span><span class="bnav-dot"></span></button>
+  </nav>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  イベントバインド
+// ═══════════════════════════════════════════════════════
+function bindEvents(div){
+  const lib=state.libraryMap[state.activeDivId];
+
+  // ナビ
+  document.querySelectorAll("[data-nav]").forEach(el=>el.onclick=()=>{ state.screen=el.dataset.nav; state.showDataPanel=false; render(); });
+  document.querySelectorAll("[data-divtab]").forEach(el=>el.onclick=()=>{ state.activeDivId=el.dataset.divtab; if(state.screen!=="history") state.screen="home"; render(); });
+  const logoutBtn=document.getElementById("logoutBtn"); if(logoutBtn) logoutBtn.onclick=()=>{ if(confirm("APIキーをリセットしますか？")){ state.apiKey=""; lsSet(APIKEY_STORAGE,""); render(); } };
+
+  // データパネル
+  const dataPanelBtn=document.getElementById("dataPanelBtn"); if(dataPanelBtn) dataPanelBtn.onclick=()=>{ state.showDataPanel=!state.showDataPanel; render(); };
+  const bnavDataBtn=document.getElementById("bnavDataBtn"); if(bnavDataBtn) bnavDataBtn.onclick=()=>{ state.showDataPanel=!state.showDataPanel; render(); };
+  const closeDataPanel=document.getElementById("closeDataPanel"); if(closeDataPanel) closeDataPanel.onclick=()=>{ state.showDataPanel=false; state.importStatus=null; render(); };
+  const exportBtn=document.getElementById("exportBtn"); if(exportBtn) exportBtn.onclick=exportData;
+  const importBtn=document.getElementById("importBtn"); if(importBtn) importBtn.onclick=()=>document.getElementById("importFileInput")?.click();
+  const importFileInput=document.getElementById("importFileInput");
+  if(importFileInput) importFileInput.onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    state.importStatus={type:"info",msg:"インポート中..."};
+    render();
+    importData(f,data=>{
+      state.libraryMap={soumu:lsGet("shonin_library_soumu")||[],keibo:lsGet("shonin_library_keibo")||[]};
+      state.sessionsMap={soumu:lsGet("shonin_sessions_soumu")||[],keibo:lsGet("shonin_sessions_keibo")||[]};
+      const cnt=(data.library?.soumu?.length||0)+(data.library?.keibo?.length||0);
+      state.importStatus={type:"ok",msg:`インポート完了 ✅ 資料${cnt}件を復元しました`};
+      render();
+      setTimeout(()=>{ state.importStatus=null; state.showDataPanel=false; render(); },3000);
+    },err=>{ state.importStatus={type:"error",msg:"エラー: "+err}; render(); });
+  };
+
+  // ヒストリータブ
+  document.querySelectorAll("[data-histtab]").forEach(el=>el.onclick=()=>{ state.histTab=el.dataset.histtab; render(); });
+  // ヘルプタブ
+  document.querySelectorAll("[data-helptab]").forEach(el=>el.onclick=()=>{ state.helpTab=el.dataset.helptab; render(); });
+
+  if(state.screen!=="home") return;
+
+  // チェックボックス
+  document.querySelectorAll("[data-check]").forEach(el=>el.onclick=()=>{
+    const id=el.dataset.check;
+    state.checkedIds=state.checkedIds.includes(id)?state.checkedIds.filter(x=>x!==id):[...state.checkedIds,id];
+    render();
+  });
+  const toggleAllBtn=document.getElementById("toggleAllBtn");
+  if(toggleAllBtn) toggleAllBtn.onclick=()=>{ state.checkedIds=state.checkedIds.length===lib.length?[]:lib.map(m=>m.id); render(); };
+
+  // まとめて出題
+  const showMultiBtn=document.getElementById("showMultiBtn"); if(showMultiBtn) showMultiBtn.onclick=()=>{ state.showMulti=true; render(); };
+  const clearCheckBtn=document.getElementById("clearCheckBtn"); if(clearCheckBtn) clearCheckBtn.onclick=()=>{ state.checkedIds=[]; render(); };
+  const cancelMultiBtn=document.getElementById("cancelMultiBtn"); if(cancelMultiBtn) cancelMultiBtn.onclick=()=>{ state.showMulti=false; state.genStatus=null; render(); };
+  const multiCountInput=document.getElementById("multiCountInput");
+  if(multiCountInput){ multiCountInput.oninput=()=>{ state.multiCount=Math.max(1,parseInt(multiCountInput.value)||1); render(); }; }
+  const generateMultiBtn=document.getElementById("generateMultiBtn");
+  if(generateMultiBtn) generateMultiBtn.onclick=async()=>{
+    const targets=lib.filter(m=>state.checkedIds.includes(m.id));
+    if(!targets.length) return;
+    state.generating=true; render();
+    const allocs=calcAlloc(targets,state.multiCount);
+    const all=[];
+    let done=0;
+    const active=targets.filter((_,i)=>allocs[i]>=1);
+    for(let i=0;i<targets.length;i++){
+      const mat=targets[i]; const qCount=allocs[i]; if(qCount<1) continue;
+      done++;
+      const t=getTrendInfo(mat.name);
+      state.genStatus=`「${mat.name}」${t?"[優先度"+t.priority+"]":""} から ${qCount}問 生成中... (${done}/${active.length})`;
+      render();
+      try{ const qs=await generateQuestions(state.apiKey,mat.text,qCount,mat.name,div.label); all.push(...qs); }
+      catch(e){ state.genStatus="エラー: "+e.message; state.generating=false; render(); return; }
+    }
+    const shuffled=shuffle(all);
+    state.generating=false; state.genStatus=null; state.showMulti=false; state.checkedIds=[];
+    const label=targets.length<=2?targets.map(m=>m.name).join(" + "):targets[0].name+" 他"+( targets.length-1)+"資料";
+    startQuiz(shuffled,label);
+  };
+
+  // 個別出題
+  document.querySelectorAll("[data-start]").forEach(el=>el.onclick=()=>{
+    const id=el.dataset.start;
+    state.startingId=state.startingId===id?null:id;
+    state.genStatus=null;
+    render();
+  });
+  document.querySelectorAll("[data-generate]").forEach(el=>el.onclick=async()=>{
+    const id=el.dataset.generate;
+    const mat=lib.find(m=>m.id===id); if(!mat) return;
+    const inp=document.getElementById("singleCountInput");
+    const cnt=Math.max(1,parseInt(inp?.value||state.singleCount)||1);
+    state.singleCount=cnt; state.generating=true; state.genStatus="問題を生成中... しばらくお待ちください"; render();
+    try{
+      const qs=await generateQuestions(state.apiKey,mat.text,cnt,mat.name,div.label);
+      if(!qs.length){ state.genStatus="生成できませんでした"; state.generating=false; render(); return; }
+      state.generating=false; state.genStatus=null; state.startingId=null;
+      startQuiz(qs,mat.name);
+    }catch(e){ state.genStatus="エラー: "+e.message; state.generating=false; render(); }
+  });
+
+  // 資料追加
+  const showAddBtn=document.getElementById("showAddBtn"); if(showAddBtn) showAddBtn.onclick=()=>{ state.showAdd=true; render(); };
+  const cancelAddBtn=document.getElementById("cancelAddBtn"); if(cancelAddBtn) cancelAddBtn.onclick=()=>{ state.showAdd=false; state.uploadFiles=[]; state.genStatus=null; render(); };
+  const pdfFileInput=document.getElementById("pdfFileInput");
+  if(pdfFileInput){
+    pdfFileInput.onchange=e=>{ handleFileSelect(e.target.files); e.target.value=""; };
+    const uz=pdfFileInput.closest(".upload-zone");
+    if(uz){
+      uz.ondragover=e=>{ e.preventDefault(); uz.classList.add("drag"); };
+      uz.ondragleave=()=>uz.classList.remove("drag");
+      uz.ondrop=e=>{ e.preventDefault(); uz.classList.remove("drag"); handleFileSelect(e.dataTransfer.files); };
+    }
+  }
+  document.querySelectorAll("[data-removefile]").forEach(el=>el.onclick=()=>{
+    const i=parseInt(el.dataset.removefile);
+    state.uploadFiles.splice(i,1); render();
+  });
+  const addMatsBtn=document.getElementById("addMatsBtn");
+  if(addMatsBtn) addMatsBtn.onclick=async()=>{
+    if(!state.uploadFiles.length) return;
+    const lockedDiv=div;
+    state.generating=true; render();
+    let currentLib=[...state.libraryMap[lockedDiv.id]];
+    for(let i=0;i<state.uploadFiles.length;i++){
+      const f=state.uploadFiles[i];
+      state.genStatus=`処理中 ${i+1}/${state.uploadFiles.length}：${f.name}`;
+      render();
+      try{
+        const text=await extractTextFromPDF(f);
+        if(!text.trim()){ continue; }
+        const mat={id:`mat_${Date.now()}_${i}`,name:f.name.replace(".pdf",""),text,size:f.size,addedAt:Date.now()};
+        currentLib=[...currentLib,mat];
+      }catch(e){ console.error(e); }
+    }
+    lsSet(lockedDiv.libKey,currentLib);
+    state.libraryMap[lockedDiv.id]=currentLib;
+    state.uploadFiles=[]; state.showAdd=false; state.generating=false; state.genStatus=null;
+    render();
+  };
+
+  // 削除
+  document.querySelectorAll("[data-delete]").forEach(el=>el.onclick=()=>{
+    const id=el.dataset.delete;
+    if(!confirm("この資料を削除しますか？")) return;
+    const updated=lib.filter(m=>m.id!==id);
+    lsSet(div.libKey,updated);
+    state.libraryMap[state.activeDivId]=updated;
+    state.checkedIds=state.checkedIds.filter(x=>x!==id);
+    if(state.startingId===id) state.startingId=null;
+    render();
+  });
+}
+
+function handleFileSelect(fileList){
+  const pdfs=Array.from(fileList).filter(f=>f.type==="application/pdf");
+  const existing=state.uploadFiles.map(f=>f.name);
+  const added=pdfs.filter(f=>!existing.includes(f.name));
+  state.uploadFiles=[...state.uploadFiles,...added];
+  render();
+}
+
+function startQuiz(questions,category){
+  state.currentQuestions=questions;
+  state.currentCategory=category;
+  state.quizIdx=0;
+  state.answered=false;
+  state.selectedChoice=null;
+  state.currentResults=[];
+  state.screen="quiz";
+  render();
+}
+
+// クイズのイベントは render 後に毎回バインド
+const origRender=render;
+window.render=function(){
+  origRender();
+  // クイズイベント
+  document.querySelectorAll("[data-choice]").forEach(el=>el.onclick=()=>{
+    if(state.answered) return;
+    const ci=parseInt(el.dataset.choice);
+    const q=state.currentQuestions[state.quizIdx||0];
+    state.selectedChoice=ci;
+    state.answered=true;
+    state.currentResults.push({question:q.question,choices:q.choices,answer:q.answer,explanation:q.explanation,category:q.category,correct:ci===q.answer});
+    render();
+  });
+  const nextBtn=document.getElementById("nextBtn");
+  if(nextBtn) nextBtn.onclick=()=>{
+    const idx=(state.quizIdx||0)+1;
+    if(idx>=state.currentQuestions.length){
+      // セッション保存
+      const div=DIVISIONS[state.activeDivId];
+      const correct=state.currentResults.filter(r=>r.correct).length;
+      const sess={id:`sess_${Date.now()}`,timestamp:Date.now(),category:state.currentCategory,correct,total:state.currentResults.length,results:state.currentResults};
+      const updated=[...state.sessionsMap[state.activeDivId],sess];
+      state.sessionsMap[state.activeDivId]=updated;
+      lsSet(div.sessKey,updated);
+      state.screen="result";
+    } else {
+      state.quizIdx=idx; state.answered=false; state.selectedChoice=null;
+    }
+    render();
+  };
+  // 結果画面
+  const homeBtn=document.getElementById("homeBtn"); if(homeBtn) homeBtn.onclick=()=>{ state.screen="home"; render(); };
+  const retryMissBtn=document.getElementById("retryMissBtn");
+  if(retryMissBtn) retryMissBtn.onclick=()=>{
+    const misses=state.currentResults.filter(r=>!r.correct);
+    const qs=misses.map((r,i)=>({id:`retry_${Date.now()}_${i}`,type:"correct_one",question:r.question,choices:r.choices,answer:r.answer,explanation:r.explanation,category:r.category}));
+    startQuiz(qs,state.currentCategory+"（再挑戦）");
+  };
+};
+
+// 初回起動
+render();
+</script>
+</body>
+</html>
